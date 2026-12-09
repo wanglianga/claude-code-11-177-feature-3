@@ -1,0 +1,70 @@
+{
+  "initialCanvasEncodes": 6,
+  "afterReplaceEncodes": 12,
+  "encodeCallsDetail": [
+    {
+      "w": 240,
+      "h": 160,
+      "n": 1
+    },
+    {
+      "w": 240,
+      "h": 160,
+      "n": 2
+    },
+    {
+      "w": 240,
+      "h": 160,
+      "n": 3
+    },
+    {
+      "w": 240,
+      "h": 160,
+      "n": 4
+    },
+    {
+      "w": 240,
+      "h": 160,
+      "n": 5
+    },
+    {
+      "w": 240,
+      "h": 160,
+      "n": 6
+    },
+    {
+      "w": 240,
+      "h": 160,
+      "n": 7
+    },
+    {
+      "w": 240,
+      "h": 160,
+      "n": 8
+    },
+    {
+      "w": 240,
+      "h": 160,
+      "n": 9
+    },
+    {
+      "w": 240,
+      "h": 160,
+      "n": 10
+    },
+    {
+      "w": 240,
+      "h": 160,
+      "n": 11
+    },
+    {
+      "w": 240,
+      "h": 160,
+      "n": 12
+    }
+  ],
+  "p2StatusAfterReplace": "已核",
+  "makeResultAfterReplace": "客户甲 · 六页待接收",
+  "downloadFilename": "客户甲-成册.json",
+  "encodesAfterCaptionEdit": 24
+}

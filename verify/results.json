@@ -1,129 +1,682 @@
 {
-  "scenarios": [
+  "task": "177-3 私人相册成册预览",
+  "startedAt": "2026-12-09T01:33:02.281Z",
+  "base": "http://127.0.0.1:8000",
+  "checks": [
     {
-      "name": "场景一·只看左上用量",
+      "name": "冷开·六张页卡且 P1–P6 连续、封面固定 P1",
       "ok": true,
-      "detail": "17160 B (16.76 KiB) / 2 请求 / 可见像素 29349"
+      "detail": "cards=6 photos=P1,P2,P3,P4,P5,P6"
     },
     {
-      "name": "场景一·接着看右下累计用量",
+      "name": "冷开·六张原册页图均以 240×160 真实 PNG 加载",
       "ok": true,
-      "detail": "32852 B (32.08 KiB) / 3 请求 / 可见像素 34533，上限 73728 B"
+      "detail": "六张 preview-img natural=240×160"
     },
     {
-      "name": "场景一·A2 细节区0逐像素保真",
+      "name": "冷开·六张 /pages/P1..P6.png 响应均 200",
       "ok": true,
-      "detail": "canvas 与 /A2-0.png 差异字节 0，文件 sha256 与 dist 一致=true"
+      "detail": "/pages/P3.png 200 5027B；/pages/P4.png 200 7635B；/pages/P2.png 200 5264B；/pages/P5.png 200 6699B；/pages/P1.png 200 7351B；/pages/P6.png 200 8670B"
     },
     {
-      "name": "场景一·A2 细节区1逐像素保真",
+      "name": "冷开·原册稳定阶段不做任何 canvas 重编码（旧版此处会编码 6 次）",
       "ok": true,
-      "detail": "canvas 与 /A2-1.png 差异字节 0，文件 sha256 与 dist 一致=true"
+      "detail": "app 台账=0，独立钩子=0"
     },
     {
-      "name": "场景二·旧批准不使新稿可下载",
+      "name": "冷开·收件人为客户甲、初始配文齐备",
       "ok": true,
-      "detail": "下载事件=无，界面提示=\"A2 未批准\""
+      "detail": "recipient=客户甲；captions=封面 · 甲的私册 / 第 2 页 · 初见 / 第 3 页 · 廊下 / 第 4 页 · 午后 / 第 5 页 · 归途 / 第 6 页 · 尾页"
     },
     {
-      "name": "场景二·A 第二稿下载逐字节一致",
+      "name": "逐页审·灯箱第 1 页标签正确",
       "ok": true,
-      "detail": "文件名=A2.png，sha256 3157612729d2fe9a… 与 dist/A2.png 一致"
+      "detail": "label=\"第 1 页 · 封面 · 成片 P1\""
     },
     {
-      "name": "场景二·C 第一稿下载逐字节一致",
+      "name": "逐页确认·第 1 页当前版本已核",
       "ok": true,
-      "detail": "文件名=C1.png，与 dist/C1.png 一致"
+      "detail": "灯箱状态=\"已核（当前版本）\""
     },
     {
-      "name": "场景三·甲的批准未给乙开放成片",
+      "name": "逐页审·灯箱第 2 页标签正确",
       "ok": true,
-      "detail": "下载事件=无，界面提示=\"B1 未批准\""
+      "detail": "label=\"第 2 页 · 成片 P2\""
     },
     {
-      "name": "场景三·乙 A 细节区逐像素保真",
+      "name": "逐页确认·第 2 页当前版本已核",
       "ok": true,
-      "detail": "差异字节 0"
+      "detail": "灯箱状态=\"已核（当前版本）\""
     },
     {
-      "name": "场景三·乙批准后下载其真实成片",
+      "name": "逐页审·灯箱第 3 页标签正确",
       "ok": true,
-      "detail": "文件名=A.png（乙的同名 A），与 dist/B1.png 一致"
+      "detail": "label=\"第 3 页 · 成片 P3\""
     },
     {
-      "name": "场景三·甲的批准未被乙的校样覆盖",
+      "name": "逐页确认·第 3 页当前版本已核",
       "ok": true,
-      "detail": "回甲后 A2 下载一致=true，C1 下载一致=true"
+      "detail": "灯箱状态=\"已核（当前版本）\""
+    },
+    {
+      "name": "逐页审·灯箱第 4 页标签正确",
+      "ok": true,
+      "detail": "label=\"第 4 页 · 成片 P4\""
+    },
+    {
+      "name": "逐页确认·第 4 页当前版本已核",
+      "ok": true,
+      "detail": "灯箱状态=\"已核（当前版本）\""
+    },
+    {
+      "name": "逐页审·灯箱第 5 页标签正确",
+      "ok": true,
+      "detail": "label=\"第 5 页 · 成片 P5\""
+    },
+    {
+      "name": "逐页确认·第 5 页当前版本已核",
+      "ok": true,
+      "detail": "灯箱状态=\"已核（当前版本）\""
+    },
+    {
+      "name": "逐页审·灯箱第 6 页标签正确",
+      "ok": true,
+      "detail": "label=\"第 6 页 · 成片 P6\""
+    },
+    {
+      "name": "逐页确认·第 6 页当前版本已核",
+      "ok": true,
+      "detail": "灯箱状态=\"已核（当前版本）\""
+    },
+    {
+      "name": "首次审到第 2 页·灯箱图像与 dist/pages/P2.png 逐像素一致",
+      "ok": true,
+      "detail": "差异字节 0，natural=[240,160]"
+    },
+    {
+      "name": "逐页确认后·六页全部已核、进度 6/6",
+      "ok": true,
+      "detail": "progress=6/6 badges=已核,已核,已核,已核,已核,已核"
+    },
+    {
+      "name": "替换后·第 2 页照片标识变为 P7",
+      "ok": true,
+      "detail": "photo-id=P7 alt=\"第 2 页 · 成片 P7 的预览\""
+    },
+    {
+      "name": "替换后·第 2 页确认立即失效（旧批准不带给新照片）",
+      "ok": true,
+      "detail": "badge=\"确认已失效\" note=\"换图失效：第 2 页旧校样（P2）上的确认不得留给新照片 P7，请按新图像重新确认。…\""
+    },
+    {
+      "name": "替换后·其余五页始终保持已核",
+      "ok": true,
+      "detail": "P1/P3/P4/P5/P6 状态=已核,已核,已核,已核,已核"
+    },
+    {
+      "name": "编码台账#1·仅第 2 页、240×160、内容为 P7+原配文",
+      "ok": true,
+      "detail": "#1 第2页 replace-photo P7「第 2 页 · 初见」 8810B sha=82146455ab89…"
+    },
+    {
+      "name": "编码产物#1·钩子捕获 PNG 与台账字节/sha 一致并落盘",
+      "ok": true,
+      "detail": "verify/encodes/encode-01-page2-replace-photo.png 8810B sha=82146455ab89…"
+    },
+    {
+      "name": "计量窗口·替换只触发 1 次 240×160 编码且页标记为 2（无整册重编码）",
+      "ok": true,
+      "detail": "钩子计量记录=[{\"seq\":1,\"w\":240,\"h\":160,\"page\":2,\"reason\":\"replace-photo\",\"measured\":true}]"
+    },
+    {
+      "name": "第一次（P7 换图后）·制作被拒且无下载",
+      "ok": true,
+      "detail": "下载事件=无；提示=\"制作被拒：第 2 页（P7：内容已变更、旧确认失效）。制作接收只能取得六页全部为当前版本已核的成册。\""
+    },
+    {
+      "name": "第一次被拒后·第 2 页仍为失效状态",
+      "ok": true,
+      "detail": "status-1=\"确认已失效\""
+    },
+    {
+      "name": "重新确认·第 2 页按 P7 当前版本恢复已核、进度 6/6，且确认动作不产生编码",
+      "ok": true,
+      "detail": "status=已核 progress=6/6 台账编码数=1"
+    },
+    {
+      "name": "改配文·输入框与台账均为「窗边终稿」，且只改同页配文（照片仍 P7）",
+      "ok": true,
+      "detail": "input=\"窗边终稿\" 台账#2 caption=\"窗边终稿\" photo=P7 台账行数=2"
+    },
+    {
+      "name": "改配文后·第 2 页确认再次失效；其余五页仍已核",
+      "ok": true,
+      "detail": "badge=\"确认已失效\" progress=5/6 其余=已核,已核,已核,已核,已核"
+    },
+    {
+      "name": "编码台账#2·仅第 2 页、240×160、结果占用记录完整",
+      "ok": true,
+      "detail": "#2 第2页 edit-caption 「窗边终稿」 8854B sha=99761d20a265… 产物=verify/encodes/encode-02-page2-edit-caption.png"
+    },
+    {
+      "name": "像素预算·窗口累计重新编码预览像素 ≤ 180,000",
+      "ok": true,
+      "detail": "76,800 px（2 次 × 38,400）/ 上限 180,000 px"
+    },
+    {
+      "name": "增量性·全程 canvas 编码只发生在第 2 页（原五页零重编码，无整册从头生成）",
+      "ok": true,
+      "detail": "全程钩子编码 2 次，涉及页=[2]；台账摘要：累计重编码 2 次，全部发生在第 2 页；累计预览页像素 76,800（上限 180,000）；编码结果合计 17,664 B。原册六张页图与制作下载打包不计入局部编辑窗口。"
+    },
+    {
+      "name": "第二次（配文改为窗边终稿后）·制作被拒且无下载",
+      "ok": true,
+      "detail": "下载事件=无；提示=\"制作被拒：第 2 页（P7：内容已变更、旧确认失效）。制作接收只能取得六页全部为当前版本已核的成册。\""
+    },
+    {
+      "name": "最终制作·六页当前版本全部已核后被接收并下载 ZIP",
+      "ok": true,
+      "detail": "suggestedFilename=\"客户甲-成册.zip\"；提示=\"制作接收成功：客户甲 · 六页当前版本全部已核；已下载 客户甲-成册.zip，内含 manifest.json 页序清单与 P1.png–P6.png 六张真实 PNG。\""
+    },
+    {
+      "name": "浏览器控制台无错误",
+      "ok": true,
+      "detail": "无 console/page error"
+    },
+    {
+      "name": "下载包·含 manifest.json 页序清单与 P1.png–P6.png 共七项",
+      "ok": true,
+      "detail": "entries=[P1.png, P2.png, P3.png, P4.png, P5.png, P6.png, manifest.json]，ZIP 45994 B"
+    },
+    {
+      "name": "页序清单·收件人=客户甲、kind=页序清单、6 页、封面 P1",
+      "ok": true,
+      "detail": "kind=页序清单 recipient=客户甲 pages=6 cover=1"
+    },
+    {
+      "name": "页序清单·页序/照片/配文与两次编辑后的当前册完全一致",
+      "ok": true,
+      "detail": "P1:P1:封面 · 甲的私册:客户甲(P1.png) | P2:P7:窗边终稿:客户甲(P2.png) | P3:P3:第 3 页 · 廊下:客户甲(P3.png) | P4:P4:第 4 页 · 午后:客户甲(P4.png) | P5:P5:第 5 页 · 归途:客户甲(P5.png) | P6:P6:第 6 页 · 尾页:客户甲(P6.png)"
+    },
+    {
+      "name": "下载 PNG·P1.png 为有效 240×160 PNG",
+      "ok": true,
+      "detail": "240×160 colorType=6 bitDepth=8 7351B"
+    },
+    {
+      "name": "下载 PNG·P2.png 为有效 240×160 PNG",
+      "ok": true,
+      "detail": "240×160 colorType=6 bitDepth=8 8854B"
+    },
+    {
+      "name": "下载 PNG·P3.png 为有效 240×160 PNG",
+      "ok": true,
+      "detail": "240×160 colorType=6 bitDepth=8 5027B"
+    },
+    {
+      "name": "下载 PNG·P4.png 为有效 240×160 PNG",
+      "ok": true,
+      "detail": "240×160 colorType=6 bitDepth=8 7635B"
+    },
+    {
+      "name": "下载 PNG·P5.png 为有效 240×160 PNG",
+      "ok": true,
+      "detail": "240×160 colorType=6 bitDepth=8 6699B"
+    },
+    {
+      "name": "下载 PNG·P6.png 为有效 240×160 PNG",
+      "ok": true,
+      "detail": "240×160 colorType=6 bitDepth=8 8670B"
+    },
+    {
+      "name": "逐页核对·第 1 页 P1 下载 PNG === dist/pages/P1.png（图像+配文未受第2页编辑影响）",
+      "ok": true,
+      "detail": "zip sha=6343cc29ceb9c3e9… disk sha=6343cc29ceb9c3e9… 像素hash=f5d8230c272806b0…"
+    },
+    {
+      "name": "逐页核对·第 3 页 P3 下载 PNG === dist/pages/P3.png（图像+配文未受第2页编辑影响）",
+      "ok": true,
+      "detail": "zip sha=7e14632613bd319f… disk sha=7e14632613bd319f… 像素hash=ecd1d711944f62b0…"
+    },
+    {
+      "name": "逐页核对·第 4 页 P4 下载 PNG === dist/pages/P4.png（图像+配文未受第2页编辑影响）",
+      "ok": true,
+      "detail": "zip sha=e70bf5044a1b7203… disk sha=e70bf5044a1b7203… 像素hash=f3969e11601f568e…"
+    },
+    {
+      "name": "逐页核对·第 5 页 P5 下载 PNG === dist/pages/P5.png（图像+配文未受第2页编辑影响）",
+      "ok": true,
+      "detail": "zip sha=2685f357225fad91… disk sha=2685f357225fad91… 像素hash=8077afd68bd5439d…"
+    },
+    {
+      "name": "逐页核对·第 6 页 P6 下载 PNG === dist/pages/P6.png（图像+配文未受第2页编辑影响）",
+      "ok": true,
+      "detail": "zip sha=d044c4ecf6313b8a… disk sha=d044c4ecf6313b8a… 像素hash=07db7662bedee035…"
+    },
+    {
+      "name": "逐页核对·第 2 页下载 P2.png 就是「窗边终稿」那次编码产物",
+      "ok": true,
+      "detail": "zip sha=99761d20a265526a… 编码#2 sha=99761d20a265526a… 8854B"
+    },
+    {
+      "name": "逐页核对·第 2 页下载 PNG 与页面当前成册预览像素完全一致",
+      "ok": true,
+      "detail": "live pixelHash=bfb342e5eb0a229a… zip pixelHash=bfb342e5eb0a229a…"
+    },
+    {
+      "name": "逐页核对·第 2 页上半幅实际图像与获准替换稿 P7 逐像素一致",
+      "ok": true,
+      "detail": "0–127 行比对 30720 像素，差异 0"
+    },
+    {
+      "name": "逐页核对·两次编码仅配文条变化、照片区不变（局部编辑证据）",
+      "ok": true,
+      "detail": "配文条(128–159)差异像素 987/7680；照片区(0–127)差异 0"
+    },
+    {
+      "name": "逐页核对·第 2 页最终 PNG 解码尺寸 240×160 且含非空像素",
+      "ok": true,
+      "detail": "pixelHash=bfb342e5eb0a229a0ea9…"
+    },
+    {
+      "name": "逐页核对·页序清单文本中六页收件人均为客户甲",
+      "ok": true,
+      "detail": "manifest 中“客户甲”出现 8 次（顶层+6 页）"
     }
   ],
-  "startedAt": "2026-12-08T19:31:43.477Z",
-  "budget": {
-    "firstScreen": {
-      "requests": 1,
-      "bytes": 3243,
-      "items": [
+  "encodeBudget": {
+    "previewSize": [
+      240,
+      160
+    ],
+    "pixelsPerEncode": 38400,
+    "limitPixels": 180000,
+    "window": "原册六张页图稳定后 → 两次局部编辑（换 P7、改配文）结束",
+    "measuredRecords": [
+      {
+        "seq": 1,
+        "w": 240,
+        "h": 160,
+        "page": 2,
+        "reason": "replace-photo",
+        "measured": true
+      },
+      {
+        "seq": 2,
+        "w": 240,
+        "h": 160,
+        "page": 2,
+        "reason": "edit-caption",
+        "measured": true
+      }
+    ],
+    "totalMeasuredPixels": 76800,
+    "wholeRunHookRecords": 2,
+    "wholeRunPages": [
+      2
+    ]
+  },
+  "encodeLedger": [
+    {
+      "seq": 1,
+      "page": 2,
+      "reason": "replace-photo",
+      "visibleContent": {
+        "photo": "P7",
+        "caption": "第 2 页 · 初见",
+        "checksum": "165c6300",
+        "stripDarkPixels": 234,
+        "regionAvg": [
+          [
+            240,
+            217,
+            181
+          ],
+          [
+            197,
+            183,
+            163
+          ],
+          [
+            199,
+            193,
+            178
+          ],
+          [
+            219,
+            202,
+            175
+          ],
+          [
+            217,
+            199,
+            172
+          ],
+          [
+            240,
+            217,
+            181
+          ],
+          [
+            240,
+            217,
+            181
+          ],
+          [
+            181,
+            178,
+            171
+          ],
+          [
+            190,
+            202,
+            206
+          ],
+          [
+            226,
+            218,
+            197
+          ],
+          [
+            201,
+            189,
+            171
+          ],
+          [
+            240,
+            217,
+            181
+          ],
+          [
+            240,
+            217,
+            181
+          ],
+          [
+            182,
+            179,
+            167
+          ],
+          [
+            219,
+            239,
+            247
+          ],
+          [
+            235,
+            234,
+            222
+          ],
+          [
+            207,
+            206,
+            201
+          ],
+          [
+            240,
+            217,
+            181
+          ],
+          [
+            234,
+            230,
+            224
+          ],
+          [
+            222,
+            211,
+            206
+          ],
+          [
+            216,
+            207,
+            201
+          ],
+          [
+            240,
+            233,
+            227
+          ],
+          [
+            230,
+            220,
+            214
+          ],
+          [
+            252,
+            247,
+            240
+          ]
+        ]
+      },
+      "width": 240,
+      "height": 160,
+      "pixels": 38400,
+      "encoding": "image/png",
+      "encodedBytes": 8810,
+      "sha256": "82146455ab8968f28ad882f31196796c053ed87618bdc5464ea285f2bc63dc30",
+      "artifact": "verify/encodes/encode-01-page2-replace-photo.png",
+      "artifactSha256": "82146455ab8968f28ad882f31196796c053ed87618bdc5464ea285f2bc63dc30",
+      "at": "2026-12-09T01:33:03.824Z"
+    },
+    {
+      "seq": 2,
+      "page": 2,
+      "reason": "edit-caption",
+      "visibleContent": {
+        "photo": "P7",
+        "caption": "窗边终稿",
+        "checksum": "5f3fdc00",
+        "stripDarkPixels": 223,
+        "regionAvg": [
+          [
+            240,
+            217,
+            181
+          ],
+          [
+            197,
+            183,
+            163
+          ],
+          [
+            199,
+            193,
+            178
+          ],
+          [
+            219,
+            202,
+            175
+          ],
+          [
+            217,
+            199,
+            172
+          ],
+          [
+            240,
+            217,
+            181
+          ],
+          [
+            240,
+            217,
+            181
+          ],
+          [
+            181,
+            178,
+            171
+          ],
+          [
+            190,
+            202,
+            206
+          ],
+          [
+            226,
+            218,
+            197
+          ],
+          [
+            201,
+            189,
+            171
+          ],
+          [
+            240,
+            217,
+            181
+          ],
+          [
+            240,
+            217,
+            181
+          ],
+          [
+            182,
+            179,
+            167
+          ],
+          [
+            219,
+            239,
+            247
+          ],
+          [
+            235,
+            234,
+            222
+          ],
+          [
+            207,
+            206,
+            201
+          ],
+          [
+            240,
+            217,
+            181
+          ],
+          [
+            233,
+            229,
+            223
+          ],
+          [
+            213,
+            202,
+            197
+          ],
+          [
+            228,
+            219,
+            213
+          ],
+          [
+            240,
+            233,
+            227
+          ],
+          [
+            230,
+            220,
+            214
+          ],
+          [
+            252,
+            247,
+            240
+          ]
+        ]
+      },
+      "width": 240,
+      "height": 160,
+      "pixels": 38400,
+      "encoding": "image/png",
+      "encodedBytes": 8854,
+      "sha256": "99761d20a265526a94cad2cb6b50c52b5cbae805aec9ba0f5dcfe37bc54da5ff",
+      "artifact": "verify/encodes/encode-02-page2-edit-caption.png",
+      "artifactSha256": "99761d20a265526a94cad2cb6b50c52b5cbae805aec9ba0f5dcfe37bc54da5ff",
+      "at": "2026-12-09T01:33:07.185Z"
+    }
+  ],
+  "bundle": {
+    "zipBytes": 45994,
+    "entryNames": [
+      "P1.png",
+      "P2.png",
+      "P3.png",
+      "P4.png",
+      "P5.png",
+      "P6.png",
+      "manifest.json"
+    ],
+    "manifest": {
+      "kind": "页序清单",
+      "format": "private-album-manifest/v1",
+      "recipient": "客户甲",
+      "album": "客户甲的私人相册",
+      "pageCount": 6,
+      "coverPage": 1,
+      "generatedAt": "2026-12-09T01:33:10.921Z",
+      "pages": [
         {
-          "url": "/A1-overview.jpg",
-          "bytes": 3243
+          "page": 1,
+          "file": "P1.png",
+          "photo": "P1",
+          "caption": "封面 · 甲的私册",
+          "recipient": "客户甲"
+        },
+        {
+          "page": 2,
+          "file": "P2.png",
+          "photo": "P7",
+          "caption": "窗边终稿",
+          "recipient": "客户甲"
+        },
+        {
+          "page": 3,
+          "file": "P3.png",
+          "photo": "P3",
+          "caption": "第 3 页 · 廊下",
+          "recipient": "客户甲"
+        },
+        {
+          "page": 4,
+          "file": "P4.png",
+          "photo": "P4",
+          "caption": "第 4 页 · 午后",
+          "recipient": "客户甲"
+        },
+        {
+          "page": 5,
+          "file": "P5.png",
+          "photo": "P5",
+          "caption": "第 5 页 · 归途",
+          "recipient": "客户甲"
+        },
+        {
+          "page": 6,
+          "file": "P6.png",
+          "photo": "P6",
+          "caption": "第 6 页 · 尾页",
+          "recipient": "客户甲"
         }
       ]
     },
-    "leftOnly": {
-      "requests": 2,
-      "bytes": 17160,
-      "items": [
-        {
-          "url": "/A2-overview.jpg",
-          "bytes": 3242
-        },
-        {
-          "url": "/A2-0.png",
-          "bytes": 13918
-        }
-      ],
-      "visiblePixels": {
-        "overviewRendered": [
-          179,
-          135
-        ],
-        "detail": [
-          72,
-          72
-        ],
-        "total": 29349
-      }
-    },
-    "leftThenRight": {
-      "requests": 3,
-      "bytes": 32852,
-      "items": [
-        {
-          "url": "/A2-overview.jpg",
-          "bytes": 3242
-        },
-        {
-          "url": "/A2-0.png",
-          "bytes": 13918
-        },
-        {
-          "url": "/A2-1.png",
-          "bytes": 15692
-        }
-      ],
-      "visiblePixels": {
-        "overviewRendered": [
-          179,
-          135
-        ],
-        "detail": [
-          72,
-          72
-        ],
-        "total": 34533
-      }
-    },
-    "budgetBytes": 73728
+    "extractedDir": "verify/downloads/extracted"
   },
-  "finishedAt": "2026-12-08T19:31:46.788Z",
+  "screenshots": [
+    "verify/shots/1-original-six.png",
+    "verify/shots/2-review-p2.png",
+    "verify/shots/3-after-replace.png",
+    "verify/shots/4-first-reject.png",
+    "verify/shots/5-after-caption.png",
+    "verify/shots/6-second-reject.png",
+    "verify/shots/7-final-album.png"
+  ],
+  "finishedAt": "2026-12-09T01:33:11.672Z",
   "failures": 0
 }

@@ -1,0 +1,53 @@
+{
+  "kind": "页序清单",
+  "format": "private-album-manifest/v1",
+  "recipient": "客户甲",
+  "album": "客户甲的私人相册",
+  "pageCount": 6,
+  "coverPage": 1,
+  "generatedAt": "2026-12-09T01:33:10.921Z",
+  "pages": [
+    {
+      "page": 1,
+      "file": "P1.png",
+      "photo": "P1",
+      "caption": "封面 · 甲的私册",
+      "recipient": "客户甲"
+    },
+    {
+      "page": 2,
+      "file": "P2.png",
+      "photo": "P7",
+      "caption": "窗边终稿",
+      "recipient": "客户甲"
+    },
+    {
+      "page": 3,
+      "file": "P3.png",
+      "photo": "P3",
+      "caption": "第 3 页 · 廊下",
+      "recipient": "客户甲"
+    },
+    {
+      "page": 4,
+      "file": "P4.png",
+      "photo": "P4",
+      "caption": "第 4 页 · 午后",
+      "recipient": "客户甲"
+    },
+    {
+      "page": 5,
+      "file": "P5.png",
+      "photo": "P5",
+      "caption": "第 5 页 · 归途",
+      "recipient": "客户甲"
+    },
+    {
+      "page": 6,
+      "file": "P6.png",
+      "photo": "P6",
+      "caption": "第 6 页 · 尾页",
+      "recipient": "客户甲"
+    }
+  ]
+}
